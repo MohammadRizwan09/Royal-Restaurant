@@ -1,0 +1,21 @@
+# Java build files
+restaurant-backend/target/
+
+# Environment and secret files
+.env
+.env.*
+application-local.properties
+application-secret.properties
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+restaurant-backend/src/main/resources/application.properties

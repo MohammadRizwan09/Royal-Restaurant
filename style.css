@@ -1,0 +1,824 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffaf1;
+    color: #493522;
+}
+
+/* NAVBAR */
+header {
+    background: #fff;
+    padding: 20px 7%;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+nav h2 {
+    color: #a36d24;
+    font-size: 27px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 28px;
+}
+
+nav ul li a {
+    color: #493522;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav ul li a:hover {
+    color: #c18a39;
+}
+
+nav button {
+    background: #a8752b;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* HOME */
+#home {
+    min-height: 580px;
+    background:
+    linear-gradient(rgba(30,20,10,0.35), rgba(30,20,10,0.55)),
+    url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    color: white;
+}
+
+#home h1 {
+    font-size: 55px;
+    color: #ffdf9b;
+    margin-bottom: 20px;
+}
+
+#home p {
+    font-size: 21px;
+    margin-bottom: 30px;
+}
+
+#home button {
+    background: #d6a44f;
+    color: #24180c;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ALL MAIN SECTIONS */
+#about,
+#menu,
+#booking,
+#contact {
+    max-width: 1200px;
+    margin: 55px auto;
+    padding: 65px 35px;
+    text-align: center;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(100,70,30,0.08);
+}
+
+#about h2,
+#menu h2,
+#booking h2,
+#contact h2 {
+    color: #a8752b;
+    font-size: 34px;
+    margin-bottom: 20px;
+}
+
+#about p,
+#menu p,
+#booking p {
+    color: #78634c;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* MENU */
+.menu-description {
+    margin-bottom: 30px;
+}
+
+.food-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.food-card {
+    background: #fffaf1;
+    padding: 15px;
+    border: 1px solid #ead9b9;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.food-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+}
+
+.food-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.food-card h3 {
+    margin-top: 15px;
+    color: #56391d;
+}
+
+.food-card p {
+    font-size: 14px !important;
+    margin: 10px 0;
+}
+
+.food-card h4 {
+    color: #a8752b;
+    font-size: 21px;
+    margin: 12px 0;
+}
+
+.food-card button {
+    background: #a8752b;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.food-card button:hover {
+    background: #d6a44f;
+    color: #24180c;
+}
+
+/* BOOKING */
+#booking {
+    background: #f8efdf;
+}
+
+#booking form,
+#contact form {
+    max-width: 470px;
+    margin: 30px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#booking input,
+#contact input,
+#contact textarea {
+    width: 100%;
+    padding: 15px;
+    background: white;
+    color: #493522;
+    border: 1px solid #dfc99f;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+#contact textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+#booking button,
+#contact button {
+    padding: 15px;
+    background: #a8752b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#booking button:hover,
+#contact button:hover {
+    background: #d6a44f;
+    color: #24180c;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .food-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 18px 15px;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #home {
+        min-height: 450px;
+    }
+
+    #home h1 {
+        font-size: 32px;
+    }
+
+    #home p {
+        font-size: 16px;
+    }
+
+    .food-container {
+        grid-template-columns: 1fr;
+    }
+
+    #about,
+    #menu,
+    #booking,
+    #contact {
+        margin: 25px 12px;
+        padding: 40px 18px;
+    }
+}
+
+/* ===== ROYAL ABOUT SECTION ===== */
+
+#about {
+    max-width: 1200px;
+    min-height: 380px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 20px 45px;
+    padding: 55px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(100,65,25,0.12);
+}
+
+#about::before {
+    content: "";
+    grid-column: 1;
+    grid-row: 1 / 3;
+    min-height: 280px;
+    width: 100%;
+    border-radius: 15px;
+    background: url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900") center/cover;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+#about h2 {
+    grid-column: 2;
+    text-align: left;
+    font-size: 36px;
+}
+
+#about p {
+    grid-column: 2;
+    text-align: left;
+    font-size: 18px;
+    line-height: 2;
+}
+
+/* ===== ROYAL MENU SECTION ===== */
+
+#menu {
+    max-width: 1250px;
+    background: #f8efdf;
+    border: 1px solid #ead6b4;
+    border-radius: 18px;
+}
+
+#menu h2 {
+    font-size: 38px;
+    letter-spacing: 1px;
+}
+
+.food-card {
+    background: white;
+    border: 1px solid #e7d4b1;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 7px 20px rgba(80,50,20,0.10);
+}
+
+.food-card img {
+    height: 210px;
+    border-radius: 10px;
+}
+
+.food-card h3 {
+    font-size: 21px;
+}
+
+.food-card button {
+    background: linear-gradient(135deg, #bd8b3d, #93601f);
+    color: white;
+    font-weight: bold;
+}
+
+/* ===== ROYAL BOOKING SECTION ===== */
+
+#booking {
+    max-width: 1100px;
+    background: linear-gradient(135deg, #fff8e9, #f2dfbd);
+    border: 1px solid #dfc18b;
+    border-radius: 20px;
+    padding: 65px 25px;
+    box-shadow: 0 8px 25px rgba(100,65,25,0.10);
+}
+
+#booking h2 {
+    font-size: 38px;
+}
+
+#booking form {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(100,65,25,0.10);
+    border: 1px solid #ead9bb;
+}
+
+#booking input {
+    padding: 16px;
+    border-radius: 8px;
+}
+
+#booking button {
+    background: linear-gradient(135deg, #bd8b3d, #93601f);
+    color: white;
+    font-weight: bold;
+}
+
+/* ===== ROYAL CONTACT SECTION ===== */
+
+#contact {
+    max-width: 1100px;
+    background: white;
+    border: 1px solid #ead6b4;
+    border-radius: 20px;
+    padding: 65px 25px;
+    box-shadow: 0 8px 25px rgba(100,65,25,0.10);
+}
+
+#contact form {
+    background: #fffaf1;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #ead9bb;
+}
+
+#contact input,
+#contact textarea {
+    padding: 16px;
+    border-radius: 8px;
+}
+
+#contact button {
+    background: linear-gradient(135deg, #bd8b3d, #93601f);
+    color: white;
+    font-weight: bold;
+}
+
+/* ===== MOBILE DESIGN ===== */
+
+@media (max-width: 700px) {
+    #about {
+        display: flex;
+        flex-direction: column;
+        padding: 30px 20px;
+    }
+
+    #about::before {
+        min-height: 230px;
+        width: 100%;
+    }
+
+    #about h2,
+    #about p {
+        text-align: center;
+    }
+
+    #booking form,
+    #contact form {
+        padding: 20px;
+    }
+}
+
+/* ROYAL BOOKING LAYOUT */
+
+#booking {
+    max-width: 1250px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+    padding: 65px;
+    background: linear-gradient(135deg, #fff8e9, #f0dfc1);
+    border: 1px solid #dfc18b;
+    border-radius: 20px;
+}
+
+.booking-info {
+    text-align: left;
+}
+
+.booking-label {
+    color: #a8752b !important;
+    font-size: 13px !important;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.booking-info h2 {
+    font-size: 43px !important;
+    text-align: left;
+    color: #754718 !important;
+}
+
+.booking-text {
+    margin-bottom: 30px;
+    line-height: 1.9;
+}
+
+.booking-feature {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.booking-feature span {
+    color: #b17a2b;
+    font-size: 30px;
+}
+
+.booking-feature h3 {
+    color: #70451e;
+    margin-bottom: 6px;
+}
+
+.booking-feature p {
+    font-size: 14px !important;
+}
+
+.booking-form-box {
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(90,60,20,0.13);
+    border: 1px solid #ead9bb;
+}
+
+.booking-form-box h2 {
+    color: #8e6024 !important;
+    font-size: 28px !important;
+    margin-bottom: 10px;
+}
+
+.booking-form-box > p {
+    color: #806b51;
+    margin-bottom: 20px;
+}
+
+.booking-form-box form {
+    margin-top: 15px;
+}
+
+.booking-form-box input {
+    padding: 16px;
+    border: 1px solid #dfc99f;
+    border-radius: 8px;
+    background: #fffdf9;
+}
+
+.booking-form-box button {
+    background: linear-gradient(135deg, #bd8b3d, #93601f);
+    color: white;
+    padding: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+@media (max-width: 750px) {
+    #booking {
+        grid-template-columns: 1fr;
+        padding: 30px 18px;
+        gap: 30px;
+    }
+
+    .booking-info h2 {
+        font-size: 32px !important;
+    }
+
+    .booking-form-box {
+        padding: 22px;
+    }
+}
+
+/* ===== ROYAL CONTACT SECTION ===== */
+
+#contact {
+    max-width: 1250px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+    padding: 65px;
+    background: linear-gradient(135deg, #fff8e9, #f0dfc1);
+    border: 1px solid #dfc18b;
+    border-radius: 20px;
+}
+
+.contact-info {
+    text-align: left;
+}
+
+.contact-label {
+    color: #a8752b;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.contact-info h2 {
+    text-align: left;
+    font-size: 43px !important;
+    color: #754718 !important;
+}
+
+.contact-description {
+    color: #78634c;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.contact-detail span {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ead5ad;
+    border-radius: 50%;
+    font-size: 22px;
+}
+
+.contact-detail h3 {
+    color: #70451e;
+    margin-bottom: 6px;
+}
+
+.contact-detail p {
+    color: #806b51;
+    font-size: 14px;
+}
+
+.contact-form-box {
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(90,60,20,0.13);
+    border: 1px solid #ead9bb;
+}
+
+.contact-form-box h2 {
+    color: #8e6024 !important;
+    font-size: 28px !important;
+    margin-bottom: 10px;
+}
+
+.contact-form-box > p {
+    color: #806b51;
+    margin-bottom: 20px;
+}
+
+.contact-form-box form {
+    margin-top: 15px;
+}
+
+.contact-form-box input,
+.contact-form-box textarea {
+    padding: 16px;
+    border: 1px solid #dfc99f;
+    border-radius: 8px;
+    background: #fffdf9;
+}
+
+.contact-form-box textarea {
+    min-height: 140px;
+}
+
+.contact-form-box button {
+    background: linear-gradient(135deg, #bd8b3d, #93601f);
+    color: white;
+    padding: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+.contact-form-box button:hover {
+    background: #70451e;
+}
+
+@media (max-width: 750px) {
+    #contact {
+        grid-template-columns: 1fr;
+        padding: 30px 18px;
+        gap: 30px;
+    }
+
+    .contact-info h2 {
+        font-size: 32px !important;
+    }
+
+    .contact-form-box {
+        padding: 22px;
+    }
+}
+
+/* Shopping Cart Quantity Buttons */
+
+.menu-cart-controls {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    width: 145px;
+    padding: 7px 12px;
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+}
+
+.menu-cart-controls button {
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background: #d4af37;
+    color: white;
+}
+
+.menu-quantity {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.add-cart-btn {
+    min-width: 145px;
+    padding: 12px 18px;
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE DESIGN
+================================= */
+
+@media screen and (max-width: 768px) {
+
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    header nav {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    header nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        padding: 0;
+    }
+
+    section {
+        padding: 30px 15px;
+    }
+
+    #home h1 {
+        font-size: 30px;
+    }
+
+    #home p {
+        font-size: 16px;
+    }
+
+    .food-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .food-card {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .food-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    #cart {
+        padding: 25px 15px;
+    }
+
+    .menu-cart-controls {
+        max-width: 100%;
+    }
+
+    #booking,
+    #contact {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .booking-info,
+    .booking-form-box,
+    .contact-info,
+    .contact-form-box {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    input,
+    textarea,
+    button {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+}

@@ -1,0 +1,610 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Restaurant | Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #100702;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* MAIN FRAME */
+
+.main {
+    width: 100%;
+    max-width: 1380px;
+    min-height: 900px;
+    display: grid;
+    grid-template-columns: 59% 41%;
+    border: 4px solid #e9aa35;
+    border-radius: 48px;
+    overflow: hidden;
+    box-shadow: 0 0 30px #ffbd3850;
+    background: #080503;
+}
+
+/* LEFT SIDE */
+
+.left {
+    position: relative;
+    min-height: 890px;
+
+    background-image: url("./images/royal-restaurant-food-background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.brand {
+    position: absolute;
+    top: 35px;
+    left: 55px;
+    z-index: 2;
+}
+
+.crown {
+    color: #ffc64c;
+    font-size: 65px;
+    margin-left: 85px;
+    line-height: 1;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 85px;
+    color: #ffca51;
+    line-height: 1;
+}
+
+.brand-name {
+    font-size: 25px;
+    letter-spacing: 8px;
+    margin-top: 8px;
+}
+
+.tagline {
+    font-family: 'Dancing Script', cursive;
+    font-size: 36px;
+    margin-top: 25px;
+}
+
+.gold-line {
+    width: 230px;
+    height: 3px;
+    background: #eeb33e;
+    margin-top: 15px;
+    transform: rotate(-5deg);
+}
+
+/* RIGHT SIDE */
+
+.right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 550px;
+    padding: 35px;
+    border: 2px solid #e6a632;
+    border-radius: 35px;
+    background: linear-gradient(145deg, #241506, #090503);
+    box-shadow: 0 0 25px #e8a83235;
+}
+
+.welcome {
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 55px;
+    color: #ffcc54;
+}
+
+h1 {
+    text-align: center;
+    font-size: 43px;
+    margin: 0 0 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #eee;
+    margin-bottom: 25px;
+}
+
+/* ROLE SELECTOR */
+
+.roles {
+    display: flex;
+    border: 1px solid #a87826;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 23px;
+}
+
+.roles button {
+    width: 50%;
+    padding: 17px 8px;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.roles button.active {
+    background: linear-gradient(90deg,#e8a52d,#ffdc78);
+    color: #160c02;
+    font-weight: 700;
+}
+
+/* INPUTS */
+
+.input-box {
+    position: relative;
+    margin-bottom: 19px;
+}
+
+.input-box input {
+    width: 100%;
+    height: 61px;
+    background: #0b0805;
+    border: 1px solid #b27b23;
+    border-radius: 17px;
+    padding: 0 50px 0 70px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+.input-box input:focus {
+    border-color: #ffcf54;
+    box-shadow: 0 0 10px #d99b2840;
+}
+
+.input-icon {
+    position: absolute;
+    left: 20px;
+    top: 17px;
+    font-size: 21px;
+}
+
+.eye {
+    position: absolute;
+    right: 18px;
+    top: 18px;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+/* LOGIN BUTTON */
+
+.login-btn {
+    width: 100%;
+    height: 70px;
+    background: linear-gradient(90deg,#e6a02b,#ffda73);
+    color: #130a01;
+    border: none;
+    border-radius: 17px;
+    font-size: 19px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 2px;
+    transition: .3s;
+}
+
+.login-btn:hover {
+    box-shadow: 0 0 22px #f5bd4a80;
+    transform: translateY(-2px);
+}
+
+/* DIVIDER */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: center;
+    margin: 25px 0 20px;
+    color: #ddd;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    height: 1px;
+    background: #a7792b;
+    flex: 1;
+}
+
+/* SOCIAL */
+
+.social {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.social button {
+    width: 85px;
+    height: 58px;
+    border: 1px solid #a7792b;
+    background: #130c07;
+    color: white;
+    border-radius: 30px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.register {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #ddd;
+}
+
+.register a {
+    color: #ffca48;
+    font-weight: bold;
+    text-decoration: none;
+    margin-left: 5px;
+}
+
+#errorMessage {
+    color: #ff7777;
+    font-size: 13px;
+    margin: 0 0 10px;
+}
+
+/* FOOTER */
+
+footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 22px 10px;
+    color: #e9c98e;
+    font-size: 16px;
+    text-align: center;
+}
+
+/* MOBILE */
+
+@media(max-width: 950px) {
+    .main {
+        grid-template-columns: 1fr;
+    }
+
+    .left {
+        min-height: 600px;
+    }
+
+    .right {
+        padding: 30px 15px;
+    }
+}
+
+@media(max-width: 550px) {
+    body {
+        padding: 8px;
+    }
+
+    .main {
+        border-radius: 25px;
+    }
+
+    .left {
+        min-height: 470px;
+    }
+
+    .brand {
+        top: 25px;
+        left: 25px;
+    }
+
+    .logo {
+        font-size: 60px;
+    }
+
+    .crown {
+        font-size: 45px;
+        margin-left: 65px;
+    }
+
+    .brand-name {
+        font-size: 17px;
+        letter-spacing: 5px;
+    }
+
+    .tagline {
+        font-size: 27px;
+    }
+
+    .login-card {
+        padding: 25px 17px;
+    }
+
+    .welcome {
+        font-size: 42px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    footer {
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+    <!-- LEFT FOOD AND BRAND -->
+
+    <section class="left">
+
+        <div class="brand">
+
+            <div class="crown">♛</div>
+
+            <div class="logo">Royal</div>
+
+            <div class="brand-name">
+                ─ RESTAURANT ─
+            </div>
+
+            <div class="tagline">
+                Good Food... Good Mood...
+            </div>
+
+            <div class="gold-line"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT LOGIN -->
+
+    <section class="right">
+
+        <div class="login-card">
+
+            <div class="welcome">
+                Welcome Back
+            </div>
+
+            <h1>Sign In</h1>
+
+            <p class="subtitle">
+                Login to your Royal account
+            </p>
+
+
+            <div class="roles">
+
+                <button type="button"
+                id="customerBtn"
+                class="active"
+                onclick="selectRole('customer')">
+                    👤 Customer
+                </button>
+
+                <button type="button"
+                id="adminBtn"
+                onclick="selectRole('admin')">
+                    🛡 Admin
+                </button>
+                
+
+            </div>
+
+
+            <form id="loginForm">
+
+                <div class="input-box">
+
+                    <span class="input-icon">✉</span>
+
+                    <input
+                    type="email"
+                    id="email"
+                    placeholder="Email Address"
+                    required>
+
+                </div>
+
+
+                <div class="input-box">
+
+                    <span class="input-icon">🔒</span>
+
+                    <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    required>
+
+                    <span class="eye"
+                    onclick="togglePassword()"
+                    id="eye">◉</span>
+
+                </div>
+
+
+                <p id="errorMessage"></p>
+
+
+                <button class="login-btn" type="submit"
+                id="loginButton">
+
+                    Login as Customer ➜
+
+                </button>
+
+            </form>
+
+
+            <div class="divider">
+                or continue with
+            </div>
+
+
+            <div class="social">
+
+                <button type="button">🌐</button>
+                <button type="button">●</button>
+                <button type="button">f</button>
+
+            </div>
+
+
+            <div class="register">
+
+                Don't have an account yet?
+
+                <a href="register.html">
+                    Register for free
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<footer>
+
+    <span>🍴</span>
+
+    <span>
+        © 2026 Royal Restaurant. All Rights Reserved.
+    </span>
+
+    <span>│</span>
+
+    <span>
+        Eat Well • Live Happy ♡
+    </span>
+
+</footer>
+
+
+
+<script>
+let selectedRole = "customer";
+
+function selectRole(role) {
+    selectedRole = role;
+
+    document.getElementById("customerBtn")
+        .classList.toggle("active", role === "customer");
+
+    document.getElementById("adminBtn")
+        .classList.toggle("active", role === "admin");
+
+    document.getElementById("loginButton").innerText =
+        role === "admin"
+        ? "Login as Admin ➜"
+        : "Login as Customer ➜";
+}
+
+function togglePassword() {
+    const password = document.getElementById("password");
+
+    password.type = password.type === "password"
+        ? "text"
+        : "password";
+}
+
+document.getElementById("loginForm")
+.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    const errorMessage = document.getElementById("errorMessage");
+    const loginButton = document.getElementById("loginButton");
+
+    errorMessage.innerText = "";
+    loginButton.disabled = true;
+    loginButton.innerText = "Please wait...";
+
+    try {
+        const response = await fetch(
+           "http://127.0.0.1:8080/api/login",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "include",
+                body: JSON.stringify({ email, password })
+            }
+        );
+
+        const result = await response.text();
+        console.log("LOGIN RESPONSE:", result);
+       
+
+        if (response.ok && selectedRole === "admin" &&
+            result === "Admin Login Successful!") {
+
+            
+window.location.href = "http://127.0.0.1:5500/admin.html";
+
+        } else if (response.ok && selectedRole === "customer" &&
+            result === "Customer Login Successful!") {
+
+            window.location.href = "index.html";
+
+        } else {
+    errorMessage.innerText = result;
+}
+
+    } catch (error) {
+        errorMessage.innerText = "Backend connection failed!";
+    }
+
+    loginButton.disabled = false;
+    loginButton.innerText = selectedRole === "admin"
+        ? "Login as Admin ➜"
+        : "Login as Customer ➜";
+});
+</script>
+</body>
+</html>
