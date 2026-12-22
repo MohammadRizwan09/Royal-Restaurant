@@ -121,7 +121,7 @@ async function loadMenu() {
 
     try {
 
-        const response = await fetch("http://localhost:8080/api/menu");
+        const response = await fetch("https://royal-restaurant-backend.onrender.com/api/menu");
 
         if (!response.ok) {
             throw new Error("Menu loading failed");
@@ -195,7 +195,7 @@ async function loadCustomerOrders() {
     try {
 
         const response = await fetch(
-            "http://127.0.0.1:8080/api/orders/my-orders",
+            "https://royal-restaurant-backend.onrender.com/api/orders/my-orders",
             {
                 credentials: "include"
             }
@@ -348,7 +348,7 @@ if (checkoutBtn) {
             for (const item of cart) {
 
                 const response = await fetch(
-                    "http://127.0.0.1:8080/api/orders",
+                    "https://royal-restaurant-backend.onrender.com/api/orders",
                     {
                         method: "POST",
 
