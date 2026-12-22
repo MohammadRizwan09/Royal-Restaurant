@@ -15,7 +15,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/menu")
 
 @CrossOrigin(
-    origins = "https://royal-restaurant-a5nz.onrender.com",
+    origins = {
+        "https://royal-restaurant-a5nz.onrender.com",
+        "http://127.0.0.1:5500"
+    },
     allowCredentials = "true"
 )
 
