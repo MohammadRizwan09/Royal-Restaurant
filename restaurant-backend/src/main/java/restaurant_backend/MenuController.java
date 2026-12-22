@@ -1,7 +1,5 @@
 package restaurant_backend;
 
-
-
 import java.util.List;
 
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -15,10 +13,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/menu")
+
 @CrossOrigin(
-    origins = "http://127.0.0.1:5500",
+    origins = "https://royal-restaurant-a5nz.onrender.com",
     allowCredentials = "true"
 )
+
+
 public class MenuController {
 
     private final MenuRepository menuRepository;
