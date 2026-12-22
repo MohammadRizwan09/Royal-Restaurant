@@ -177,6 +177,7 @@ async function loadMenu() {
     } catch (error) {
 
         console.error("Menu loading error:", error);
+        alert("Menu Error: " + error.message);
 
     }
 }
