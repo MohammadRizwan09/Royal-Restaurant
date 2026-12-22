@@ -4,7 +4,6 @@ package restaurant_backend.controller;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -17,10 +16,7 @@ import restaurant_backend.repository.CustomerRepository;
 
 @RestController
 @RequestMapping("/api")
-@CrossOrigin(
-    origins = "http://127.0.0.1:5500",
-    allowCredentials = "true"
-)
+
 public class LoginController {
 
     private final CustomerRepository customerRepository;
