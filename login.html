@@ -566,7 +566,7 @@ document.getElementById("loginForm")
 
     try {
         const response = await fetch(
-           "http://127.0.0.1:8080/api/login",
+          "https://royal-restaurant-backend.onrender.com/api/login",
             {
                 method: "POST",
                 headers: {
@@ -585,7 +585,7 @@ document.getElementById("loginForm")
             result === "Admin Login Successful!") {
 
             
-window.location.href = "http://127.0.0.1:5500/admin.html";
+window.location.href = "https://royal-restaurant-a5nz.onrender.com/admin.html";
 
         } else if (response.ok && selectedRole === "customer" &&
             result === "Customer Login Successful!") {
