@@ -335,10 +335,27 @@ if (checkoutBtn) {
             return;
         }
 
-        const customerName = prompt("Enter your name:");
+        const customerName = document.getElementById("deliveryName").value.trim();
+        const customerPhone = document.getElementById("deliveryPhone").value.trim();
+        const deliveryAddress = document.getElementById("deliveryAddress").value.trim();
+        const deliveryArea = document.getElementById("deliveryArea").value.trim();
+        const deliveryCity = document.getElementById("deliveryCity").value.trim();
+        const deliveryPincode = document.getElementById("deliveryPincode").value.trim();
+        const deliveryLandmark = document.getElementById("deliveryLandmark").value.trim();
 
-        if (!customerName || !customerName.trim()) {
-            alert("Please enter your name!");
+        if (!customerName || !customerPhone || !deliveryAddress ||
+            !deliveryArea || !deliveryCity || !deliveryPincode) {
+            alert("Please fill all required delivery details!");
+            return;
+        }
+
+        if (!/^[0-9]{10}$/.test(customerPhone)) {
+            alert("Please enter a valid 10-digit mobile number!");
+            return;
+        }
+
+        if (!/^[0-9]{6}$/.test(deliveryPincode)) {
+            alert("Please enter a valid 6-digit PIN code!");
             return;
         }
 
@@ -352,15 +369,19 @@ if (checkoutBtn) {
                     "https://royal-restaurant-backend.onrender.com/api/orders",
                     {
                         method: "POST",
-
                         headers: {
                             "Content-Type": "application/json"
                         },
-
                         credentials: "include",
 
                         body: JSON.stringify({
-                            customerName: customerName.trim(),
+                            customerName: customerName,
+                            customerPhone: customerPhone,
+                            deliveryAddress: deliveryAddress,
+                            deliveryArea: deliveryArea,
+                            deliveryCity: deliveryCity,
+                            deliveryPincode: deliveryPincode,
+                            deliveryLandmark: deliveryLandmark,
                             foodName: item.name,
                             quantity: item.quantity,
                             totalPrice: item.price * item.quantity
@@ -371,18 +392,14 @@ if (checkoutBtn) {
                 if (!response.ok) {
                     throw new Error("Order failed: " + response.status);
                 }
-
             }
 
-            alert("All orders placed successfully!");
+            alert("Order placed successfully!");
 
             cart = [];
-
             updateCart();
 
-            // Menu buttons reset
             document.querySelectorAll(".food-card").forEach(card => {
-
                 const addButton = card.querySelector(".add-cart-btn");
                 const controls = card.querySelector(".menu-cart-controls");
                 const quantityText = card.querySelector(".menu-quantity");
@@ -390,27 +407,29 @@ if (checkoutBtn) {
                 addButton.style.display = "inline-block";
                 controls.style.display = "none";
                 quantityText.textContent = "1";
-
             });
+
+            document.getElementById("deliveryName").value = "";
+            document.getElementById("deliveryPhone").value = "";
+            document.getElementById("deliveryAddress").value = "";
+            document.getElementById("deliveryArea").value = "";
+            document.getElementById("deliveryCity").value = "";
+            document.getElementById("deliveryPincode").value = "";
+            document.getElementById("deliveryLandmark").value = "";
 
             loadCustomerOrders();
 
         } catch (error) {
 
             alert("Order place nahi hua. Backend check karo.");
-
             console.error(error);
 
         } finally {
-
             checkoutBtn.disabled = false;
-
         }
 
     });
-
 }
-
 
 // 13. Initial Cart Display
 

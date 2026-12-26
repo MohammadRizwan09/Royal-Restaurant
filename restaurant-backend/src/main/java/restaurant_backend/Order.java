@@ -18,6 +18,12 @@ public class Order {
 
     private String customerName;
     private String foodName;
+    private String customerPhone;
+private String deliveryAddress;
+private String deliveryArea;
+private String deliveryCity;
+private String deliveryPincode;
+private String deliveryLandmark;
     private int quantity;
     private double totalPrice;
 
@@ -78,5 +84,53 @@ public void setCustomerId(Long customerId) {
     public void setStatus(String status) {
         this.status = status;
     }
+    public String getCustomerPhone() {
+    return customerPhone;
 }
+
+public void setCustomerPhone(String customerPhone) {
+    this.customerPhone = customerPhone;
+}
+
+public String getDeliveryAddress() {
+    return deliveryAddress;
+}
+
+public void setDeliveryAddress(String deliveryAddress) {
+    this.deliveryAddress = deliveryAddress;
+}
+
+public String getDeliveryArea() {
+    return deliveryArea;
+}
+
+public void setDeliveryArea(String deliveryArea) {
+    this.deliveryArea = deliveryArea;
+}
+
+public String getDeliveryCity() {
+    return deliveryCity;
+}
+
+public void setDeliveryCity(String deliveryCity) {
+    this.deliveryCity = deliveryCity;
+}
+
+public String getDeliveryPincode() {
+    return deliveryPincode;
+}
+
+public void setDeliveryPincode(String deliveryPincode) {
+    this.deliveryPincode = deliveryPincode;
+}
+
+public String getDeliveryLandmark() {
+    return deliveryLandmark;
+}
+
+public void setDeliveryLandmark(String deliveryLandmark) {
+    this.deliveryLandmark = deliveryLandmark;
+}
+}
+
 

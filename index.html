@@ -76,7 +76,57 @@
     </div>
 
     <h3>Total: ₹<span id="cartTotal">0</span></h3>
+<div id="deliveryDetails">
+    <h3>Delivery Details</h3>
 
+    <input
+        type="text"
+        id="deliveryName"
+        placeholder="Customer Name"
+        required
+    >
+
+    <input
+        type="tel"
+        id="deliveryPhone"
+        placeholder="Mobile Number"
+        required
+    >
+
+    <textarea
+        id="deliveryAddress"
+        placeholder="House Number and Street Address"
+        required
+    ></textarea>
+
+    <input
+        type="text"
+        id="deliveryArea"
+        placeholder="Area / Locality"
+        required
+    >
+
+    <input
+        type="text"
+        id="deliveryCity"
+        placeholder="City"
+        required
+    >
+
+    <input
+        type="text"
+        id="deliveryPincode"
+        placeholder="PIN Code"
+        maxlength="6"
+        required
+    >
+
+    <input
+        type="text"
+        id="deliveryLandmark"
+        placeholder="Landmark (Optional)"
+    >
+</div>
     <button id="checkoutBtn">
         Place Order
     </button>

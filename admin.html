@@ -359,6 +359,8 @@ td select {
                             <th>Order ID</th>
                             <th>Customer Name</th>
                             <th>Food Name</th>
+                            <th>Mobile Number</th>
+<th>Delivery Address</th>
                             <th>Quantity</th>
                             <th>Total Price</th>
                             <th>Order Status</th>
@@ -404,28 +406,37 @@ document.getElementById("combinedSales").textContent = combinedSales;
         const table = document.getElementById("ordersTable");
         table.innerHTML = "";
 
-        orders.forEach(order => {
-            table.innerHTML += `
-                <tr>
-                    <td>${order.id}</td>
-                    <td>${order.customerName}</td>
-                    <td>${order.foodName}</td>
-                    <td>${order.quantity}</td>
-                    <td>₹${order.totalPrice}</td>
-                    <td>
-                        <select onchange="updateOrderStatus(${order.id}, this.value)">
-                            <option value="Pending" ${order.status === "Pending" ? "selected" : ""}>Pending</option>
-                            <option value="Preparing" ${order.status === "Preparing" ? "selected" : ""}>Preparing</option>
-                            <option value="Ready" ${order.status === "Ready" ? "selected" : ""}>Ready</option>
-                            <option value="Delivered" ${order.status === "Delivered" ? "selected" : ""}>Delivered</option>
-                        </select>
-                    </td>
-                    <td>
-                        <button onclick="deleteOrder(${order.id})">Delete</button>
-                    </td>
-                </tr>
-            `;
-        });
+     
+orders.forEach(order => {
+    table.innerHTML += `
+        <tr>
+            <td>${order.id}</td>
+            <td>${order.customerName || ""}</td>
+            <td>${order.customerPhone || ""}</td>
+            <td>
+                ${order.deliveryAddress || ""}<br>
+                ${order.deliveryArea || ""}<br>
+                ${order.deliveryCity || ""} - ${order.deliveryPincode || ""}<br>
+                Landmark: ${order.deliveryLandmark || "Not provided"}
+            </td>
+            <td>${order.foodName || ""}</td>
+            <td>${order.quantity}</td>
+            <td>₹${order.totalPrice}</td>
+            <td>
+                <select onchange="updateOrderStatus(${order.id}, this.value)">
+                    <option value="Pending" ${order.status === "Pending" ? "selected" : ""}>Pending</option>
+                    <option value="Preparing" ${order.status === "Preparing" ? "selected" : ""}>Preparing</option>
+                    <option value="Ready" ${order.status === "Ready" ? "selected" : ""}>Ready</option>
+                    <option value="Delivered" ${order.status === "Delivered" ? "selected" : ""}>Delivered</option>
+                </select>
+            </td>
+            <td>
+                <button onclick="deleteOrder(${order.id})">Delete</button>
+            </td>
+        </tr>
+    `;
+});
+  
     } catch (error) {
         
         
