@@ -139,7 +139,7 @@ async function loadMenu() {
 
             const image = item.image && item.image.trim() !== ""
                 ? item.image
-                : "https://placehold.co/500x350?text=Food+Image";
+               : "images/royal-restaurant-food-background.jpg";
 
             foodContainer.innerHTML += `
                 <div class="food-card">
