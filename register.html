@@ -1,4 +1,5 @@
 
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,6 +32,7 @@
             border: 1px solid #c99436;
             border-radius: 15px;
             color: white;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.4);
         }
 
         h1 {
@@ -39,7 +41,7 @@
             margin-bottom: 10px;
         }
 
-        p {
+        .subtitle {
             text-align: center;
             color: #ccc;
             margin-bottom: 25px;
@@ -56,6 +58,10 @@
             outline: none;
         }
 
+        input:focus {
+            border-color: #f5bd55;
+        }
+
         button {
             width: 100%;
             padding: 14px;
@@ -67,9 +73,24 @@
             cursor: pointer;
         }
 
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #message {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
         .login-link {
             margin-top: 20px;
+            text-align: center;
             font-size: 14px;
+            color: #ccc;
         }
 
         a {
@@ -84,24 +105,40 @@
     <div class="register-box">
 
         <h1>Royal Restaurant</h1>
-        <p>Create Your Customer Account</p>
+        <p class="subtitle">Create Your Customer Account</p>
 
         <form id="registerForm">
 
-            <input type="text" id="name"
-                placeholder="Full Name" required>
+            <input
+                type="text"
+                id="name"
+                placeholder="Full Name"
+                required
+                maxlength="100"
+            >
 
-            <input type="email" id="email"
-                placeholder="Email Address" required>
+            <input
+                type="email"
+                id="email"
+                placeholder="Email Address"
+                required
+            >
 
-            <input type="password" id="password"
-                placeholder="Password" required minlength="8">
+            <input
+                type="password"
+                id="password"
+                placeholder="Password (Minimum 8 characters)"
+                required
+                minlength="8"
+            >
 
-            <button type="submit">Create Account</button>
+            <button type="submit" id="registerBtn">
+                Create Account
+            </button>
 
         </form>
 
-        <p id="message"></p>
+        <p id="message" role="status" aria-live="polite"></p>
 
         <div class="login-link">
             Already have an account?
@@ -111,19 +148,39 @@
     </div>
 
 <script>
-document.getElementById("registerForm")
-.addEventListener("submit", async function(e) {
+const registerForm = document.getElementById("registerForm");
+const registerBtn = document.getElementById("registerBtn");
+const message = document.getElementById("message");
+
+registerForm.addEventListener("submit", async function(e) {
 
     e.preventDefault();
 
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim().toLowerCase();
     const password = document.getElementById("password").value;
-    const message = document.getElementById("message");
+
+    if (!name) {
+        message.style.color = "#ff7777";
+        message.innerText = "Please enter your full name.";
+        return;
+    }
+
+    if (password.length < 8) {
+        message.style.color = "#ff7777";
+        message.innerText = "Password must be at least 8 characters.";
+        return;
+    }
+
+    registerBtn.disabled = true;
+    registerBtn.innerText = "Creating Account...";
+    message.style.color = "#f5bd55";
+    message.innerText = "Please wait...";
 
     try {
+
         const response = await fetch(
-"https://royal-restaurant-backend.onrender.com/api/customers/register",
+            "https://royal-restaurant-backend.onrender.com/api/customers/register",
             {
                 method: "POST",
                 headers: {
@@ -139,15 +196,34 @@ document.getElementById("registerForm")
 
         const result = await response.text();
 
-        message.innerText = result;
+        if (!response.ok) {
+            throw new Error(
+                result || "Registration failed. HTTP " + response.status
+            );
+        }
+
+        message.style.color = "#7CFC98";
+        message.innerText = result || "Registration Successful!";
+
+        registerForm.reset();
 
     } catch (error) {
-        message.innerText = "Backend connection failed!";
+
+        message.style.color = "#ff7777";
+
+        message.innerText =
+            "Error: " + error.message;
+
+    } finally {
+
+        registerBtn.disabled = false;
+        registerBtn.innerText = "Create Account";
+
     }
+
 });
 </script>
-</body>
-</html>
 
 </body>
 </html>
+```
